@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="744">
 <meta property="og:locale" content="ar_DZ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="captures/tel-coupole.webp">
+<link rel="preload" as="image" href="captures/tel-zujaji.webp">
 <meta name="theme-color" content="#030305">
 <style>
 /* صلوات — page de présentation. Base : la première version, validée.
@@ -164,6 +164,15 @@ h1{font-size:clamp(62px,10vw,112px);font-weight:700;line-height:.95;letter-spaci
 @keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:940px){.duo{max-width:620px;width:100%;margin-inline:auto}.duo .cadre{margin-inline-end:24%}.duo .tel{width:28%}}
 
+/* المعرض */
+.g-titre{font-size:18px;font-weight:700;margin:6px 0 16px;color:var(--t2)}
+.g-tv,.g-tel{display:grid;gap:14px;margin-bottom:36px}
+.g-tv{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g-tel{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.g-f{display:block;text-decoration:none;color:var(--t3);font-size:13.5px;text-align:center}
+.g-f img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--bord);transition:transform .35s,border-color .35s}
+.g-f:hover img{transform:translateY(-4px);border-color:rgba(229,169,60,.45)}
+.g-f span{display:block;margin-top:8px}
 /* المظاهر : onglets téléphone / téléviseur */
 .onglets{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--bord);background:var(--voile);margin-bottom:clamp(28px,4vw,40px)}
 .onglet{font-family:Tajawal;font-size:15.5px;font-weight:700;color:var(--t2);padding:10px 24px;border-radius:999px;border:0;background:none;cursor:pointer;display:flex;gap:9px;align-items:center;transition:background .3s,color .3s}
@@ -307,7 +316,7 @@ footer a:hover{color:var(--ambre-c)}
 <nav class="nav" id="nav"><div class="wrap">
   <div class="marque"><span class="pt"></span> صلوات</div>
   <div class="liens">
-    <a href="#apercu">نظرة عامة</a><a href="#nahar">قوس النهار</a><a href="#themes">المظاهر</a><a href="#safar">السفر</a>
+    <a href="#apercu">نظرة عامة</a><a href="#nahar">قوس النهار</a><a href="#themes">المظاهر</a><a href="#safar">السفر</a><a href="#maarid">المعرض</a>
     <a href="#tathbit">التثبيت</a><a href="#idadat">الإعدادات</a>
   </div>
   <a class="mini" href="#tahmil">تحميل التطبيق</a>
@@ -355,8 +364,8 @@ footer a:hover{color:var(--ambre-c)}
       <!-- La vraie capture du televiseur, pas la maquette dessinee : la maquette
            divergeait de l'app (cote du QR, entre autres). Le div #tv reste, cache,
            parce que le script de la page y ecrit ; le retirer casserait la suite. -->
-      <div class="cadre"><img class="tv-reel" src="captures/tv-filets.webp" width="1110" height="688" alt="صلوات على تلفاز المسجد — مظهر خطوط ذهبية"><div class="tvq" hidden><div class="tv" id="tv" data-t="filets"></div></div></div>
-      <img class="tel" src="captures/tel-coupole.webp" width="402" height="883" alt="صلوات على الهاتف — شكل قوس بين الصلاتين">
+      <div class="cadre"><img class="tv-reel" src="captures/tv-zujaji.webp" width="1280" height="720" alt="صلوات على تلفاز المسجد — مظهر زجاجي"><div class="tvq" hidden><div class="tv" id="tv" data-t="filets"></div></div></div>
+      <img class="tel" src="captures/tel-zujaji.webp" width="540" height="1170" alt="صلوات على الهاتف — مظهر زجاجي">
     </div>
   </div>
 </header>
@@ -402,43 +411,41 @@ footer a:hover{color:var(--ambre-c)}
     <div class="chapeau rev">
       <div class="kicker">المظاهر</div>
       <h2>على شاشة المسجد، وفي جيبك</h2>
-      <p>تطبيق واحد يعمل على تلفاز أندرويد وعلى الهاتف، ويختار العرض المناسب وحده. أربعة أشكال للهاتف وثلاثة مظاهر للتلفاز، والتغيير فوري من الإعدادات.</p>
+      <p>تطبيق واحد يعمل على تلفاز أندرويد وعلى الهاتف، ويختار العرض المناسب وحده. ثلاثة مظاهر للهاتف وثلاثة للتلفاز، والتغيير فوري من الإعدادات.</p>
     </div>
     <div class="fil" style="margin-bottom:30px"></div>
     <div class="onglets rev" role="tablist" aria-label="الجهاز">
-      <button class="onglet" role="tab" id="o-tel" aria-controls="p-tel" aria-selected="true">الهاتف <span class="nb">4</span></button>
+      <button class="onglet" role="tab" id="o-tel" aria-controls="p-tel" aria-selected="true">الهاتف <span class="nb">3</span></button>
       <button class="onglet" role="tab" id="o-tv" aria-controls="p-tv" aria-selected="false">التلفاز <span class="nb">3</span></button>
     </div>
 
     <div class="panneau" id="p-tel" role="tabpanel" aria-labelledby="o-tel">
       <div class="rail" id="rail">
-        <figure class="tel-f vise"><img src="captures/tel-coupole.webp" width="402" height="883" loading="lazy" alt="شكل قوس بين الصلاتين على الهاتف">
-          <figcaption><h3>قوس بين الصلاتين <span class="badge">الافتراضي</span></h3><p>قوس يمتدّ من الصلاة الماضية إلى القادمة، والوقت المتبقّي في وسطه.</p></figcaption></figure>
-        <figure class="tel-f"><img src="captures/tel-arc.webp" width="402" height="883" loading="lazy" alt="شكل قوس النهار على الهاتف">
-          <figcaption><h3>قوس النهار</h3><p>الصلوات على مسار الشمس، والنقطة المضيئة هي لحظتك الآن.</p></figcaption></figure>
-        <figure class="tel-f"><img src="captures/tel-anneau.webp" width="402" height="883" loading="lazy" alt="شكل حلقة التقدّم على الهاتف">
-          <figcaption><h3>حلقة التقدّم</h3><p>حلقة تمتلئ مع مرور الوقت، والعدّ التنازلي في مركزها.</p></figcaption></figure>
-        <figure class="tel-f"><img src="captures/tel-cartouche.webp" width="402" height="883" loading="lazy" alt="شكل إطار محفور على الهاتف">
-          <figcaption><h3>إطار محفور</h3><p>العدّ التنازلي في إطار بخطّين، مع اسم الصلاة ووقتها.</p></figcaption></figure>
+        <figure class="tel-f vise"><img src="captures/tel-zujaji.webp" width="540" height="1170" loading="lazy" alt="مظهر زجاجي على الهاتف">
+          <figcaption><h3>زجاجي <span class="badge">الافتراضي</span></h3><p>سماء تتغيّر مع وقت كل صلاة، وبطاقات من زجاج شفّاف.</p></figcaption></figure>
+        <figure class="tel-f"><img src="captures/tel-abyad.webp" width="540" height="1170" loading="lazy" alt="مظهر أبيض على الهاتف">
+          <figcaption><h3>أبيض</h3><p>مظهر نهاري فاتح، بأيقونات ملوّنة وخطّ كبير.</p></figcaption></figure>
+        <figure class="tel-f"><img src="captures/tel-ramadi.webp" width="540" height="1170" loading="lazy" alt="مظهر رمادي على الهاتف">
+          <figcaption><h3>رمادي</h3><p>مظهر ليلي داكن، وحلقة ذهبية تعدّ الوقت المتبقّي.</p></figcaption></figure>
       </div>
-      <div class="points" id="points" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="points" id="points" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     </div>
 
     <div class="panneau" id="p-tv" role="tabpanel" aria-labelledby="o-tv" hidden>
       <div class="themes">
-        <button class="pastille" data-t="filets" aria-pressed="true">خطوط ذهبية</button>
-        <button class="pastille" data-t="nuit" aria-pressed="false">ليل عنبري</button>
-        <button class="pastille" data-t="cadres" aria-pressed="false">بطاقات مؤطَّرة</button>
+        <button class="pastille" data-t="zujaji" aria-pressed="true">زجاجي</button>
+        <button class="pastille" data-t="ailes" aria-pressed="false">جناحان متناظران</button>
+        <button class="pastille" data-t="grands" aria-pressed="false">أرقام كبيرة</button>
       </div>
       <div class="cadre"><div class="ecr">
-          <img class="on" data-t="filets" src="captures/tv-filets.webp" loading="lazy" alt="مظهر خطوط ذهبية على التلفاز">
-          <img data-t="nuit" src="captures/tv-nuit.webp" loading="lazy" alt="مظهر ليل عنبري على التلفاز">
-          <img data-t="cadres" src="captures/tv-cadres.webp" loading="lazy" alt="مظهر بطاقات مؤطَّرة على التلفاز">
+          <img class="on" data-t="zujaji" src="captures/tv-zujaji.webp" loading="lazy" alt="مظهر زجاجي على التلفاز">
+          <img data-t="ailes" src="captures/tv-ailes.webp" loading="lazy" alt="مظهر جناحان متناظران على التلفاز">
+          <img data-t="grands" src="captures/tv-grands.webp" loading="lazy" alt="مظهر أرقام كبيرة على التلفاز">
       </div></div>
       <div class="grille">
-        <div class="carte on" data-t="filets"><h3>خطوط ذهبية</h3><p>المظهر الافتراضي. صورة المسجد في الخلفية، وخطوط ذهبية رفيعة. مناسب لقاعة مضيئة.</p></div>
-        <div class="carte" data-t="nuit"><h3>ليل عنبري</h3><p>خلفية متدرّجة من الكحلي إلى الأسود تقريباً، ولون عنبري واحد. أهدأ للعين ليلاً.</p></div>
-        <div class="carte" data-t="cadres"><h3>بطاقات مؤطَّرة</h3><p>بطاقات بإطار ذهبي، والصلاة القادمة مميّزة بسبعة أساليب على اختيارك.</p></div>
+        <div class="carte on" data-t="zujaji"><h3>زجاجي</h3><p>المظهر الافتراضي. سماء الصلاة القادمة في الخلفية، وساعة تتناوب بين المربّع والدائري.</p></div>
+        <div class="carte" data-t="ailes"><h3>جناحان متناظران</h3><p>الساعة في الوسط، والصلوات على الجانبين، وصورة المسجد في الخلفية.</p></div>
+        <div class="carte" data-t="grands"><h3>أرقام كبيرة</h3><p>صفّان من الأرقام الكبيرة، تُقرأ من آخر القاعة.</p></div>
       </div>
     </div>
   </div>
@@ -449,14 +456,14 @@ footer a:hover{color:var(--ambre-c)}
     <div class="chapeau rev">
       <div class="kicker">وضع السفر</div>
       <h2>مسافر؟ الشاشة تنقسم نصفين</h2>
-      <p>تختار ولاية وبلدية إقامتك في السفر، فتُعرض أوقاتها بخطّ كبير، وبجانب كلّ وقت وقتُ مسجدك بخطّ صغير. الأذان يُرفع على توقيت مكان السفر، ومسجدك يبقى كما هو.</p>
+      <p>تختار ولاية وبلدية إقامتك في السفر، فتُعرض أوقاتها بوضوح، وبجانبها أوقات مسجدك بلون أخفت. الأذان يُرفع على توقيت مكان السفر، ومسجدك يبقى كما هو.</p>
     </div>
     <div class="fil" style="margin-bottom:30px"></div>
 
     <div class="safar-duo">
-      <figure class="tel-f"><img src="captures/tel-safar.webp" width="401" height="882" loading="lazy" alt="وضع السفر على الهاتف: أوقات مكان السفر وأوقات المسجد جنباً إلى جنب">
+      <figure class="tel-f"><img src="captures/tel-safar-2.webp" width="540" height="1170" loading="lazy" alt="وضع السفر على الهاتف: أوقات مكان السفر وأوقات المسجد جنباً إلى جنب">
         <figcaption><h3>الشاشة في السفر</h3><p>في الأعلى: من مسجدي ← إلى مكان السفر. يمين الجدول أوقات سفري، ويساره أوقات مسجدي.</p></figcaption></figure>
-      <figure class="tel-f"><img src="captures/tel-safar-reglages.webp" width="402" height="852" loading="lazy" alt="إعدادات وضع السفر: التفعيل، الولاية والبلدية، وتاريخ العودة">
+      <figure class="tel-f"><img src="captures/tel-safar-reglages-2.webp" width="540" height="1170" loading="lazy" alt="إعدادات وضع السفر: التفعيل، الولاية والبلدية، وتاريخ العودة">
         <figcaption><h3>ثلاثة إعدادات فقط</h3><p>تفعيل، ثم الولاية والبلدية، وتاريخ عودة اختياري.</p></figcaption></figure>
     </div>
 
@@ -469,6 +476,49 @@ footer a:hover{color:var(--ambre-c)}
       <div class="carte rev"><h3>الإقامة لا تُعرض</h3><p>دقائق الإقامة خاصّة بمسجدك، ولا تُعرف في مسجد آخر، فلا تظهر في السفر.</p></div>
       <div class="carte rev"><h3>مسجدك أمامك دائماً</h3><p>أوقات مسجدك تبقى في نصف الشاشة: تعرف وقت الفجر عند أهلك وأنت بعيد.</p></div>
       <div class="carte rev"><h3>بلا تحديد موقع</h3><p>لا يطلب التطبيق موقعك ولا إذن GPS. أنت من يكتب المكان، ولا شيء يُرسَل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="maarid">
+  <div class="wrap">
+    <div class="chapeau rev">
+      <div class="kicker">المعرض</div>
+      <h2>صلوات بالصور</h2>
+      <p>شاشات حقيقية من التطبيق، على التلفاز وعلى الهاتف. اضغط على أي صورة لتكبيرها.</p>
+    </div>
+    <div class="fil" style="margin-bottom:30px"></div>
+    <h3 class="g-titre">على تلفاز المسجد</h3>
+    <div class="g-tv">
+        <a class="g-f" href="captures/galerie/tv-25.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-25.webp" width="1280" height="720" loading="lazy" alt="زجاجي — الساعة الدائرية"><span>زجاجي — الساعة الدائرية</span></a>
+        <a class="g-f" href="captures/galerie/tv-03.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-03.webp" width="1280" height="720" loading="lazy" alt="زجاجي — الساعة المربّعة"><span>زجاجي — الساعة المربّعة</span></a>
+        <a class="g-f" href="captures/galerie/tv-65.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-65.webp" width="1280" height="720" loading="lazy" alt="جناحان متناظران"><span>جناحان متناظران</span></a>
+        <a class="g-f" href="captures/galerie/tv-68.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-68.webp" width="1280" height="720" loading="lazy" alt="أرقام كبيرة"><span>أرقام كبيرة</span></a>
+        <a class="g-f" href="captures/galerie/tv-67.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-67.webp" width="1280" height="720" loading="lazy" alt="مدار الصلوات"><span>مدار الصلوات</span></a>
+        <a class="g-f" href="captures/galerie/tv-62.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-62.webp" width="1280" height="720" loading="lazy" alt="الوقت المتبقّي على الصلاة"><span>الوقت المتبقّي على الصلاة</span></a>
+        <a class="g-f" href="captures/galerie/tv-27.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-27.webp" width="1280" height="720" loading="lazy" alt="الوقت المتبقّي — الفجر"><span>الوقت المتبقّي — الفجر</span></a>
+        <a class="g-f" href="captures/galerie/tv-10.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-10.webp" width="1280" height="720" loading="lazy" alt="حان موعد الأذان"><span>حان موعد الأذان</span></a>
+        <a class="g-f" href="captures/galerie/tv-14.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-14.webp" width="1280" height="720" loading="lazy" alt="حان موعد الإقامة"><span>حان موعد الإقامة</span></a>
+        <a class="g-f" href="captures/galerie/tv-17.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-17.webp" width="1280" height="720" loading="lazy" alt="أذكار بعد الصلاة"><span>أذكار بعد الصلاة</span></a>
+        <a class="g-f" href="captures/galerie/tv-19.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-19.webp" width="1280" height="720" loading="lazy" alt="أذكار المساء"><span>أذكار المساء</span></a>
+        <a class="g-f" href="captures/galerie/tv-63.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-63.webp" width="1280" height="720" loading="lazy" alt="الاستقبال من الهاتف"><span>الاستقبال من الهاتف</span></a>
+        <a class="g-f" href="captures/galerie/tv-64.webp" target="_blank" rel="noopener"><img src="captures/galerie/tv-64.webp" width="1280" height="720" loading="lazy" alt="رمز تحميل التطبيق"><span>رمز تحميل التطبيق</span></a>
+    </div>
+    <h3 class="g-titre">على الهاتف</h3>
+    <div class="g-tel">
+        <a class="g-f" href="captures/galerie/tel-34.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-34.webp" width="540" height="1170" loading="lazy" alt="زجاجي"><span>زجاجي</span></a>
+        <a class="g-f" href="captures/galerie/tel-43.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-43.webp" width="540" height="1170" loading="lazy" alt="أبيض"><span>أبيض</span></a>
+        <a class="g-f" href="captures/galerie/tel-41.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-41.webp" width="540" height="1170" loading="lazy" alt="رمادي"><span>رمادي</span></a>
+        <a class="g-f" href="captures/galerie/tel-45.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-45.webp" width="540" height="1170" loading="lazy" alt="الأحاديث"><span>الأحاديث</span></a>
+        <a class="g-f" href="captures/galerie/tel-50.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-50.webp" width="540" height="1170" loading="lazy" alt="وضع السفر"><span>وضع السفر</span></a>
+        <a class="g-f" href="captures/galerie/tel-48.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-48.webp" width="540" height="1170" loading="lazy" alt="وضع السفر — المقارنة"><span>وضع السفر — المقارنة</span></a>
+        <a class="g-f" href="captures/galerie/tel-37.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-37.webp" width="540" height="1170" loading="lazy" alt="أذكار الاستيقاظ"><span>أذكار الاستيقاظ</span></a>
+        <a class="g-f" href="captures/galerie/tel-39.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-39.webp" width="540" height="1170" loading="lazy" alt="أذكار الصباح"><span>أذكار الصباح</span></a>
+        <a class="g-f" href="captures/galerie/tel-35.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-35.webp" width="540" height="1170" loading="lazy" alt="حصن المسلم"><span>حصن المسلم</span></a>
+        <a class="g-f" href="captures/galerie/tel-40.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-40.webp" width="540" height="1170" loading="lazy" alt="اتجاه القبلة"><span>اتجاه القبلة</span></a>
+        <a class="g-f" href="captures/galerie/tel-60.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-60.webp" width="540" height="1170" loading="lazy" alt="صلاة التطوع"><span>صلاة التطوع</span></a>
+        <a class="g-f" href="captures/galerie/tel-58.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-58.webp" width="540" height="1170" loading="lazy" alt="تنبيه جديد"><span>تنبيه جديد</span></a>
+        <a class="g-f" href="captures/galerie/tel-52.webp" target="_blank" rel="noopener"><img src="captures/galerie/tel-52.webp" width="540" height="1170" loading="lazy" alt="إشعار الصلاة"><span>إشعار الصلاة</span></a>
     </div>
   </div>
 </section>
